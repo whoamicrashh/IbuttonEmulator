@@ -31,7 +31,7 @@ The firmware has been built and verified in Arduino IDE 1.8.x and 2.x using ESP8
 
 ## Hardware Considerations
 
-- A 4.7k pull-up resistor between GPIO2 and 3.3V is not required: D4 is already pulled up on NodeMCU and Wemos boards. Add one for long wires or if the reader does not detect the key.
+- A 4.7k pull-up resistor between GPIO2 and 3.3V is not required on NodeMCU and Wemos boards: D4 is already pulled up by a 10k or 12k resistor. Add one for long wires, bare ESP-12 or ESP-01 modules without a board pull-up, or if the reader does not detect the key.
 - ESP8266 GPIO is 3.3V and is not 5V tolerant. Use a series resistor or a logic level shifter if the target reader pulls DATA to 5V.
 - GPIO2 is a boot strap pin. The 1-Wire pull-up keeps it HIGH during boot, so the ESP boots from flash normally.
 
